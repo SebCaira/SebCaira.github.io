@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Live · Tournoi Inter-Quartiers de Châtillon</title>
+<meta name="description" content="Résultats en direct du tournoi inter-quartiers de Châtillon organisé par Unis par le Foot : match en cours, classements, tableau final et buteurs.">
+<meta name="theme-color" content="#0a1846">
+<link rel="icon" href="upf.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a1846;--blue:#1f56c4;--light:#7cc0ff;--pale:#d9ecff;--gold:#ffd34d;--red:#ff4d5e}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{background:#0d2266}
+body{font-family:Poppins,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:linear-gradient(165deg,#071235 0%,#0d2266 45%,#1a49ad 100%) fixed;color:#fff;min-height:100vh;padding:env(safe-area-inset-top) 0 calc(30px + env(safe-area-inset-bottom))}
+body::before{content:"";position:fixed;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 60px,transparent 60px 150px);pointer-events:none}
+.wrap{position:relative;max-width:760px;margin:0 auto;padding:0 14px}
+header{display:flex;align-items:center;gap:12px;padding:16px 0 8px}
+.lg{background:#fff;border-radius:14px;display:grid;place-items:center;flex:none;box-shadow:3px 3px 0 #050c26}
+.lg.a{width:56px;height:56px}.lg.a img{width:48px}
+.lg.b{width:74px;height:56px;margin-left:auto}.lg.b img{height:46px}
+h1{font-style:italic;font-weight:900;font-size:clamp(19px,5vw,28px);line-height:1;text-transform:uppercase;text-shadow:2px 2px 0 #050c26}
+h1 span{display:block;color:var(--light);font-size:.62em;margin-top:3px}
+.status{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--pale);margin:4px 0 12px}
+.dot{width:10px;height:10px;border-radius:50%;background:#888;flex:none}
+.dot.on{background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:pulse 1.8s infinite}
+.dot.off{background:var(--red)}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.champ{text-align:center;background:linear-gradient(135deg,var(--gold),#ffb300);color:var(--navy);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:4px 4px 0 #050c26}
+.champ small{font-weight:800;text-transform:uppercase;font-size:12px}
+.champ div{font-weight:900;font-style:italic;font-size:clamp(26px,8vw,42px);text-transform:uppercase;line-height:1.05}
+.live{background:var(--navy);border:3px solid var(--red);border-radius:22px;padding:14px;margin-bottom:14px;box-shadow:4px 4px 0 #050c26}
+.lhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.badge{background:var(--red);color:#fff;font-weight:900;font-size:12px;padding:4px 10px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;letter-spacing:.02em}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.lphase{font-size:12px;font-weight:800;color:var(--light);text-transform:uppercase;text-align:right}
+.srow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:8px 0}
+.srow .n{font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(17px,4.8vw,22px);line-height:1.1}
+.srow .s{background:#fff;color:var(--navy);font-weight:900;font-style:italic;font-size:38px;min-width:64px;text-align:center;border-radius:14px;line-height:1.25}
+.scs{font-size:13px;color:var(--pale);font-weight:600;margin-top:-2px;padding-bottom:4px}
+.card{background:rgba(10,24,70,.8);border:2px solid rgba(124,192,255,.35);border-radius:20px;padding:14px;margin-bottom:14px}
+.next{background:#fff;color:var(--navy);border-radius:18px;padding:12px 16px;margin-bottom:14px;box-shadow:4px 4px 0 #050c26}
+.next .l{font-size:11px;font-weight:800;color:var(--blue);text-transform:uppercase}
+.next .t{font-weight:900;font-style:italic;font-size:18px;text-transform:uppercase;line-height:1.15}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 0;background:linear-gradient(#0a1846 75%,transparent);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;border:2px solid var(--light);background:transparent;color:#fff;font:700 14px Poppins,sans-serif;padding:9px 15px;border-radius:999px;cursor:pointer;min-height:44px}
+nav button.on{background:var(--light);color:var(--navy)}
+section{display:none}section.on{display:block}
+h3{font-weight:800;font-style:italic;text-transform:uppercase;font-size:15px;color:var(--light);margin:14px 0 8px}
+.m{background:var(--navy);border:2px solid rgba(124,192,255,.35);border-radius:16px;padding:10px 12px;margin-bottom:8px}
+.m.isl{border-color:var(--red)}
+.mm{font-size:11px;font-weight:700;text-transform:uppercase;color:var(--light);display:flex;justify-content:space-between;gap:6px;margin-bottom:4px}
+.mr{display:flex;justify-content:space-between;gap:10px;font-weight:800;text-transform:uppercase;font-size:14px;padding:2px 0}
+.mr b{font-style:italic;font-size:19px}
+.mr.w{color:var(--light)}
+.mr.ph span{opacity:.6;font-style:italic;font-weight:600}
+.mf{font-size:11px;color:var(--pale);margin-top:3px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:11px;color:var(--light);font-weight:800;padding:6px 3px;text-align:center}
+td{padding:9px 3px;text-align:center;border-top:1px solid rgba(124,192,255,.2);font-weight:600}
+td.tn{text-align:left;font-weight:800;text-transform:uppercase;font-size:13px}
+td.p{font-weight:900;font-style:italic;font-size:17px;color:var(--light)}
+.rk{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--light);color:var(--navy);font-size:12px;font-weight:900;margin-right:6px}
+.empty{text-align:center;padding:24px;color:var(--pale)}
+footer{text-align:center;color:var(--pale);font-size:12px;margin-top:24px;opacity:.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="lg a"><img src="upf.jpg" alt="Unis par le Foot"></div>
+    <h1>Tournoi Inter-Quartiers<span>Châtillon · Dim. 20 déc. · Gymnase République</span></h1>
+    <div class="lg b"><img src="chatillon.jpg" alt="Ville de Châtillon"></div>
+  </header>
+  <div class="status"><span class="dot" id="dot"></span><span id="stxt">Connexion…</span></div>
+  <div id="top"><div class="card empty">Chargement des résultats…</div></div>
+  <nav id="nav">
+    <button data-s="matchs" class="on">Matchs</button>
+    <button data-s="poules">Poules</button>
+    <button data-s="tableau">Tableau final</button>
+    <button data-s="buteurs">Buteurs</button>
+  </nav>
+  <section id="s-matchs" class="on"></section>
+  <section id="s-poules"></section>
+  <section id="s-tableau"></section>
+  <section id="s-buteurs"></section>
+  <footer>Unis par le Foot × Ville de Châtillon · la page se met à jour toute seule</footer>
+</div>
+<script>
+{
+const SB_URL='https://vsmrtdjvryrcmkxjhscm.supabase.co', SB_KEY='sb_publishable_pGBT8iN38xbnvYXTbGq2Dw_9x37XyV_', ID='inter-quartiers-2026';
+const GROUP_PAIRS=[[0,1],[2,3],[0,2],[1,3],[0,3],[1,2]];
+const KO=[{id:'QF1',src:['1A','4B']},{id:'QF2',src:['2B','3A']},{id:'QF3',src:['1B','4A']},{id:'QF4',src:['2A','3B']},{id:'SF1',src:['W:QF1','W:QF2']},{id:'SF2',src:['W:QF3','W:QF4']},{id:'F',src:['W:SF1','W:SF2']}];
+const MATCHES=(()=>{const l=[];for(let r=0;r<6;r++)for(const g of['A','B'])l.push({id:g+(r+1),phase:g,pair:GROUP_PAIRS[r]});KO.forEach(k=>l.push({id:k.id,phase:k.id.replace(/\d/,''),src:k.src}));l.forEach((m,i)=>m.num=i+1);return l})();
+const M=Object.fromEntries(MATCHES.map(m=>[m.id,m]));
+let S=null, updatedAt=null, lastOk=0, failing=false;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tName=id=>(S.teams.find(t=>t.id===id)||{}).name||'?';
+const drawDone=()=>S.draw&&S.draw.A.length===4&&S.draw.B.length===4;
+const isKO=m=>!['A','B'].includes(m.phase);
+const phaseLabel=m=>m.phase==='A'||m.phase==='B'?'Poule '+m.phase:m.phase==='QF'?'Quart de finale '+m.id.slice(2):m.phase==='SF'?'Demi-finale '+m.id.slice(2):'Finale';
+const srcLabel=s=>s.startsWith('W:')?'Vainq. '+(M[s.slice(2)].phase==='QF'?'quart ':'demie ')+s.slice(-1):(s[0]==='1'?'1er':s[0]+'e')+' poule '+s[1];
+function winnerOf(id){const r=S.results[id];if(!r)return null;if(r.hs>r.as)return r.h;if(r.as>r.hs)return r.a;return r.ph>r.pa?r.h:r.a}
+const groupMatches=g=>MATCHES.filter(m=>m.phase===g);
+const groupDone=g=>drawDone()&&groupMatches(g).every(m=>S.results[m.id]);
+function resolve(s){if(s.startsWith('W:'))return winnerOf(s.slice(2));if(!groupDone(s[1]))return null;return standings(s[1])[+s[0]-1].id}
+function teamsOf(m){if(!isKO(m)){if(!drawDone())return[null,null];const g=S.draw[m.phase];return[g[m.pair[0]],g[m.pair[1]]]}return m.src.map(resolve)}
+function sideLabels(m){const[h,a]=teamsOf(m);if(!isKO(m))return[h?tName(h):m.phase+(m.pair[0]+1),a?tName(a):m.phase+(m.pair[1]+1)];return[h?tName(h):srcLabel(m.src[0]),a?tName(a):srcLabel(m.src[1])]}
+function standings(g){
+  const rows=Object.fromEntries(S.draw[g].map(id=>[id,{id,name:tName(id),j:0,g:0,n:0,p:0,bp:0,bc:0,pts:0}]));
+  for(const m of groupMatches(g)){const r=S.results[m.id];if(!r||!rows[r.h]||!rows[r.a])continue;const H=rows[r.h],A=rows[r.a];
+    H.j++;A.j++;H.bp+=r.hs;H.bc+=r.as;A.bp+=r.as;A.bc+=r.hs;
+    if(r.hs>r.as){H.g++;A.p++;H.pts+=3}else if(r.hs<r.as){A.g++;H.p++;A.pts+=3}else{H.n++;A.n++;H.pts++;A.pts++}}
+  const list=Object.values(rows);list.forEach(x=>x.diff=x.bp-x.bc);
+  const h2h=(a,b)=>{for(const m of groupMatches(g)){const r=S.results[m.id];if(!r)continue;if(r.h===a.id&&r.a===b.id)return r.as-r.hs;if(r.h===b.id&&r.a===a.id)return r.hs-r.as}return 0};
+  return list.sort((a,b)=>b.pts-a.pts||b.diff-a.diff||b.bp-a.bp||h2h(a,b)||a.name.localeCompare(b.name));
+}
+const scorersTxt=l=>{if(!l||!l.length)return'';const c={};l.forEach(n=>c[n]=(c[n]||0)+1);return'⚽ '+Object.entries(c).map(([n,k])=>esc(n)+(k>1?' ×'+k:'')).join(' · ')};
+const liveOk=()=>S.live&&!S.results[S.live.id]&&M[S.live.id];
+
+function matchCard(m){
+  const r=S.results[m.id],[hl,al]=sideLabels(m),[h,a]=teamsOf(m),w=r?winnerOf(m.id):null,nul=r&&r.hs===r.as&&!isKO(m);
+  const L=liveOk()&&S.live.id===m.id?S.live:null;
+  const sc=(side)=>r?r[side]:L?L[side]:'';
+  return `<div class="m ${L?'isl':''}"><div class="mm"><span>Match ${m.num} · ${phaseLabel(m)}</span><span>${r?'Terminé':L?'<span style="color:var(--red)">● En cours</span>':''}</span></div>
+    <div class="mr ${r&&!nul&&w===r.h?'w':''} ${h?'':'ph'}"><span>${esc(hl)}</span><b>${sc('hs')}</b></div>
+    <div class="mr ${r&&!nul&&w===r.a?'w':''} ${a?'':'ph'}"><span>${esc(al)}</span><b>${sc('as')}</b></div>
+    ${r&&isKO(m)&&r.hs===r.as?`<div class="mf">Tirs au but ${r.ph}–${r.pa}</div>`:''}
+    ${r&&(r.sh?.length||r.sa?.length)?`<div class="mf">${[scorersTxt(r.sh),scorersTxt(r.sa)].filter(Boolean).join('<br>')}</div>`:''}</div>`;
+}
+function renderTop(){
+  let h='';
+  const c=winnerOf('F');
+  if(c) h+=`<div class="champ"><small>🏆 Vainqueur du tournoi</small><div>${esc(tName(c))}</div></div>`;
+  if(liveOk()){
+    const L=S.live,m=M[L.id];
+    h+=`<div class="live"><div class="lhead"><span class="badge">EN DIRECT</span><span class="lphase">Match ${m.num}<br>${phaseLabel(m)}</span></div>
+      <div class="srow"><div class="n">${esc(tName(L.h))}</div><div class="s">${L.hs}</div></div>${L.sh?.length?`<div class="scs">${scorersTxt(L.sh)}</div>`:''}
+      <div class="srow"><div class="n">${esc(tName(L.a))}</div><div class="s">${L.as}</div></div>${L.sa?.length?`<div class="scs">${scorersTxt(L.sa)}</div>`:''}</div>`;
+  }
+  const n=MATCHES.find(m=>!S.results[m.id]&&!(liveOk()&&S.live.id===m.id));
+  if(n&&drawDone()){const[a,b]=sideLabels(n);h+=`<div class="next"><div class="l">${liveOk()?'Ensuite':'Prochain match'} · Match ${n.num} · ${phaseLabel(n)}</div><div class="t">${esc(a)} <span style="color:var(--blue)">vs</span> ${esc(b)}</div></div>`}
+  if(!drawDone()) h+=`<div class="card empty">Le tirage au sort n'est pas encore publié.</div>`;
+  $('#top').innerHTML=h;
+}
+function renderMatchs(){
+  if(!drawDone()){$('#s-matchs').innerHTML='';return}
+  const gs=[['Phase de poules',MATCHES.filter(m=>!isKO(m))],['Quarts de finale',MATCHES.filter(m=>m.phase==='QF')],['Demi-finales',MATCHES.filter(m=>m.phase==='SF')],['Finale',[M.F]]];
+  const done=MATCHES.filter(m=>S.results[m.id]).reverse().slice(0,3);
+  $('#s-matchs').innerHTML=(done.length?`<h3>Derniers résultats</h3>${done.map(matchCard).join('')}`:'')+gs.map(([t,l])=>`<h3>${t}</h3>${l.map(matchCard).join('')}`).join('');
+}
+function renderPoules(){
+  if(!drawDone()){$('#s-poules').innerHTML='';return}
+  $('#s-poules').innerHTML=['A','B'].map(g=>`<h3>Poule ${g}${groupDone(g)?' ✅':''}</h3><div class="card"><table><tr><th style="text-align:left">Équipe</th><th>J</th><th>G</th><th>N</th><th>P</th><th>Diff</th><th>Pts</th></tr>${standings(g).map((x,i)=>`<tr><td class="tn"><span class="rk">${i+1}</span>${esc(x.name)}</td><td>${x.j}</td><td>${x.g}</td><td>${x.n}</td><td>${x.p}</td><td>${x.diff>0?'+':''}${x.diff}</td><td class="p">${x.pts}</td></tr>`).join('')}</table></div>`).join('')+'<p style="font-size:12px;color:var(--pale);margin-top:6px">Tout le monde passe en quarts : 1A–4B, 2B–3A, 1B–4A, 2A–3B.</p>';
+}
+function renderTableau(){
+  if(!drawDone()){$('#s-tableau').innerHTML='';return}
+  $('#s-tableau').innerHTML=[['Quarts de finale',['QF1','QF2','QF3','QF4']],['Demi-finales',['SF1','SF2']],['Finale',['F']]].map(([t,ids])=>`<h3>${t}</h3>${ids.map(id=>matchCard(M[id])).join('')}`).join('');
+}
+function renderButeurs(){
+  const map={};
+  for(const r of Object.values(S.results))for(const[sd,tm]of[['sh',r.h],['sa',r.a]])for(const n of(r[sd]||[])){const k=tm+'|'+n.toLowerCase();(map[k]=map[k]||{name:n,team:tm,g:0}).g++}
+  const l=Object.values(map).sort((a,b)=>b.g-a.g||a.name.localeCompare(b.name));
+  $('#s-buteurs').innerHTML=l.length?`<div class="card"><table><tr><th style="text-align:left">Joueur</th><th style="text-align:left">Équipe</th><th>Buts</th></tr>${l.map((x,i)=>`<tr><td class="tn"><span class="rk">${i+1}</span>${esc(x.name)}</td><td class="tn" style="font-weight:600;font-size:11px">${esc(tName(x.team))}</td><td class="p">${x.g}</td></tr>`).join('')}</table></div>`:'<div class="card empty">Aucun but pour l\'instant.</div>';
+}
+function render(){ if(!S)return; renderTop();renderMatchs();renderPoules();renderTableau();renderButeurs(); }
+function status(){
+  const d=$('#dot'),t=$('#stxt');
+  if(!lastOk){d.className='dot'+(failing?' off':'');t.textContent=failing?'Connexion impossible, nouvel essai…':'Connexion…';return}
+  d.className='dot '+(failing?'off':'on');
+  const ago=updatedAt?Math.round((Date.now()-updatedAt)/1000):null;
+  const fmt=s=>s<60?s+' s':s<3600?Math.round(s/60)+' min':new Date(updatedAt).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  t.textContent=(failing?'Hors ligne · ':'En direct · ')+(ago!=null?'dernière mise à jour il y a '+fmt(Math.max(0,ago)):'');
+}
+let lastStamp='';
+async function load(){
+  try{
+    const r=await fetch(`${SB_URL}/rest/v1/upf_tournoi_live?id=eq.${ID}&select=data,updated_at`,{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'});
+    if(!r.ok)throw new Error(r.status);
+    const j=await r.json(); failing=false; lastOk=Date.now();
+    if(!j.length||!j[0].data||!j[0].data.teams){ $('#top').innerHTML='<div class="card empty">Le tournoi commence bientôt ⚽<br>Les résultats apparaîtront ici en direct.</div>'; }
+    else if(j[0].updated_at!==lastStamp){ lastStamp=j[0].updated_at; updatedAt=Date.parse(j[0].updated_at); S=j[0].data; S.results=S.results||{}; render(); }
+  }catch(e){ failing=true; }
+  status();
+}
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='s-'+b.dataset.s))});
+load(); setInterval(load,10000); setInterval(status,5000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+}
+</script>
+</body>
+</html>
